@@ -1332,6 +1332,218 @@ h1, h2, h3, h4 {
   }
 }
 
+/* ==========================================================================
+   3D PRESENTATION LAYER
+   ========================================================================== */
+body {
+  perspective: 1800px;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  right: 4%;
+  top: 18%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 150, 62, 0.15), rgba(200, 150, 62, 0) 68%);
+  filter: blur(8px);
+  transform: translateZ(-120px) scale(1.12);
+}
+
+.hero-visual {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.hero-frame {
+  overflow: visible;
+  border: 12px solid rgba(255, 255, 255, 0.78);
+  outline: 1px solid var(--border-light);
+  border-radius: 26px;
+  box-shadow:
+    0 28px 60px rgba(79, 63, 43, 0.18),
+    0 8px 18px rgba(79, 63, 43, 0.10),
+    12px 12px 0 rgba(79, 111, 82, 0.05);
+  transform: rotateY(-7deg) rotateX(2deg) translateZ(18px);
+  transition: transform 0.6s cubic-bezier(0.2, 0.75, 0.25, 1), box-shadow 0.6s ease;
+}
+
+.hero-frame img {
+  border-radius: 16px;
+}
+
+.hero-frame::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow: inset 0 0 35px rgba(29, 27, 24, 0.08);
+}
+
+.hero-visual:hover .hero-frame {
+  transform: rotateY(-1deg) rotateX(0deg) translateZ(34px) scale(1.015);
+  box-shadow:
+    0 38px 75px rgba(79, 63, 43, 0.22),
+    0 12px 24px rgba(79, 63, 43, 0.12),
+    16px 16px 0 rgba(79, 111, 82, 0.06);
+}
+
+.hero-caption-card {
+  z-index: 3;
+  transform: translateZ(55px) translateY(12px);
+  box-shadow: 0 18px 38px rgba(29, 27, 24, 0.16);
+  transition: transform 0.6s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.hero-visual:hover .hero-caption-card {
+  transform: translateZ(72px) translateY(4px);
+}
+
+.google-pill,
+.hero-actions,
+.hero-meta {
+  transform-style: preserve-3d;
+}
+
+.google-pill {
+  box-shadow: 0 8px 20px rgba(29, 27, 24, 0.08);
+  transform: translateZ(12px);
+}
+
+.btn {
+  position: relative;
+  transform: translateZ(0);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.2s ease;
+}
+
+.btn-primary {
+  box-shadow:
+    0 10px 20px rgba(79, 111, 82, 0.22),
+    0 4px 0 var(--accent-sage-dark);
+}
+
+.btn-primary:hover,
+.btn-secondary:hover,
+.btn-outline:hover {
+  transform: translateY(-4px) translateZ(16px);
+}
+
+.btn-primary:active,
+.btn-secondary:active,
+.btn-outline:active {
+  transform: translateY(1px) translateZ(4px);
+  box-shadow: 0 3px 8px rgba(29, 27, 24, 0.12);
+}
+
+.action-tile,
+.bake-card,
+.menu-sheet-card,
+.review-card,
+.visit-card,
+.concierge-card {
+  transform-style: preserve-3d;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.75, 0.25, 1),
+    box-shadow 0.35s ease,
+    border-color 0.25s ease;
+}
+
+.action-tile:hover {
+  transform: translateY(-7px) rotateX(3deg) translateZ(12px);
+  box-shadow: 0 16px 28px rgba(29, 27, 24, 0.10);
+}
+
+.bake-card {
+  perspective: 900px;
+  box-shadow: 0 8px 22px rgba(29, 27, 24, 0.035);
+}
+
+.bake-card:hover {
+  transform: translateY(-10px) rotateX(2deg) rotateY(-2deg) translateZ(18px);
+  box-shadow:
+    0 24px 42px rgba(29, 27, 24, 0.13),
+    0 8px 14px rgba(29, 27, 24, 0.06);
+  border-color: rgba(79, 111, 82, 0.38);
+}
+
+.bake-card:hover .bake-card-media img {
+  transform: scale(1.08) translateZ(12px);
+}
+
+.bake-card-media {
+  transform-style: preserve-3d;
+}
+
+.bake-tag {
+  transform: translateZ(24px);
+  box-shadow: 0 6px 16px rgba(29, 27, 24, 0.12);
+}
+
+.menu-sheet-card,
+.visit-card,
+.concierge-card,
+.review-card {
+  box-shadow: 0 12px 30px rgba(29, 27, 24, 0.06);
+}
+
+.menu-sheet-card:hover,
+.visit-card:hover,
+.concierge-card:hover,
+.review-card:hover {
+  transform: translateY(-6px) translateZ(10px);
+  box-shadow: 0 22px 42px rgba(29, 27, 24, 0.10);
+}
+
+@media (max-width: 768px) {
+  .hero::before {
+    display: none;
+  }
+
+  .hero-frame {
+    transform: none;
+  }
+
+  .hero-visual:hover .hero-frame,
+  .hero-visual:hover .hero-caption-card,
+  .bake-card:hover,
+  .action-tile:hover,
+  .menu-sheet-card:hover,
+  .visit-card:hover,
+  .concierge-card:hover,
+  .review-card:hover {
+    transform: none;
+  }
+
+  .hero-caption-card {
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-frame,
+  .hero-caption-card,
+  .btn,
+  .action-tile,
+  .bake-card,
+  .menu-sheet-card,
+  .visit-card,
+  .concierge-card,
+  .review-card {
+    transition: none;
+  }
+}
+
 
 
 
